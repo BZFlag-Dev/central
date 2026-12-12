@@ -40,25 +40,25 @@ readonly class SessionsController
   #[OAS\Operation\Post(
     path: '/sessions',
     description: 'Create an authenticated session',
+    tags: ['Sessions'],
     requestBody: new OAS\RequestBody(
       content: [
         new OAS\MediaType(
           mediaType: 'application/x-www-form-urlencoded',
           schema: new OAS\Schema(
-            required: [
-              'username', 'password',
-            ],
             properties: [
               new OAS\Property(property: 'username', schema: new OAS\Schema(description: 'Registered user username', type: 'string')),
               new OAS\Property(property: 'password', schema: new OAS\Schema(description: 'Registered user password', type: 'string')),
+            ],
+            required: [
+              'username', 'password',
             ]
           )
         ),
       ]
     ),
-    tags: ['Sessions'],
     responses: [
-      new OAS\Response(response: 200, description: 'Success', content: [
+      new OAS\Response(ref: '#/components/responses/200', content: [
         'application/json' => new OAS\MediaType\Json(
           schema: new OAS\Schema(allOf: [
             new OAS\Schema(properties: [new OAS\Property(property: 'session_id', schema: new OAS\Schema(description: 'The hexadecimal session ID', type: 'string', example: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'))]),
@@ -66,19 +66,19 @@ readonly class SessionsController
           ])
         ),
       ]),
-      new OAS\Response(response: 400, description: 'Bad request', content: [
+      new OAS\Response(ref: '#/components/responses/400', content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'bad_request',
           'errors' => ['Body must be application/x-www-form-urlencoded.'],
         ]),
       ]),
-      new OAS\Response(response: 401, description: 'Authentication Failure', content: [
+      new OAS\Response(ref: '#/components/responses/401', content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'unauthorized',
           'errors' => ['Username or password is incorrect'],
         ]),
       ]),
-      new OAS\Response(response: 429, description: 'Rate Limit Exceeded', content: [
+      new OAS\Response(ref: '#/components/responses/429', content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'rate_limit_exceeded',
           'errors' => ['Too many failed login attempts. Temporarily locked out.'],
@@ -143,16 +143,16 @@ readonly class SessionsController
       new OAS\Parameter\Path(name: 'session_id', description: 'Session ID of an authenticated session', required: true, schema: new OAS\Schema(type: 'string')),
     ],
     responses: [
-      new OAS\Response(response: 200, description: 'Success', content: [
+      new OAS\Response(ref: '#/components/responses/200', content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/session'),
       ]),
-      new OAS\Response(response: 404, description: 'Not Found', content: [
+      new OAS\Response(ref: '#/components/responses/404', content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'not_found',
           'errors' => ['Invalid session ID'],
         ]),
       ]),
-      new OAS\Response(response: 429, description: 'Rate Limit Exceeded', content: [
+      new OAS\Response(ref: '#/components/responses/429', content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'rate_limit_exceeded',
           'errors' => ['Too many failed session lookups. Temporarily locked out.'],
@@ -194,14 +194,14 @@ readonly class SessionsController
       new OAS\Parameter\Path(name: 'session_id', description: 'Session ID of an authenticated session', required: true, schema: new OAS\Schema(type: 'string')),
     ],
     responses: [
-      new OAS\Response(ref: '#/components/responses/204', response: 204),
-      new OAS\Response(response: 404, description: 'Not Found', content: [
+      new OAS\Response(ref: '#/components/responses/204'),
+      new OAS\Response(ref: '#/components/responses/404', content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'not_found',
           'errors' => ['Invalid session ID'],
         ]),
       ]),
-      new OAS\Response(response: 429, description: 'Rate Limit Exceeded', content: [
+      new OAS\Response(ref: '#/components/responses/429', content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'rate_limit_exceeded',
           'errors' => ['Too many failed session deletions. Temporarily locked out.'],

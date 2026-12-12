@@ -46,7 +46,6 @@ readonly class GameServersController
   #[OAS\Operation\Get(
     path: '/servers',
     description: 'Gets public servers and, if a valid user session is provided, any privately advertised servers that the user has access to.',
-    security: [new OAS\Security\Requirement(scheme: 'user_session')],
     tags: ['Servers'],
     parameters: [
       new OAS\Parameter\Query(
@@ -68,7 +67,8 @@ readonly class GameServersController
           items: new OAS\Schema\Items(ref: '#/components/schemas/server')
         ),
       ]),
-    ]
+    ],
+    security: [new OAS\Security\Requirement(scheme: 'user_session')]
   )]
   public function get_many(Request $request, Response $response, GameServerHelper $game_server_helper, SessionHelper $session_helper): Response
   {
@@ -104,17 +104,16 @@ readonly class GameServersController
   #[OAS\Operation\Put(
     path: '/servers/{hostname}/{port}',
     description: 'Create or update one server.',
-    security: [new OAS\Security\Requirement(scheme: 'server_key')],
-    requestBody: new OAS\RequestBody(ref: '#/components/requestBodies/server'),
     tags: ['Servers'],
     parameters: [
       new OAS\Parameter\Path(name: 'hostname', description: 'Public hostname of the server', required: true, schema: new OAS\Schema(type: 'string')),
       new OAS\Parameter\Path(name: 'port', description: 'Public port of the server', required: true, schema: new OAS\Schema(type: 'integer')),
     ],
+    requestBody: new OAS\RequestBody(ref: '#/components/requestBodies/server'),
     responses: [
-      new OAS\Response(response: 200, description: 'Updated'),
-      new OAS\Response(response: 201, description: 'Created'),
-      new OAS\Response(response: 400, description: 'Bad Request', content: [
+      new OAS\Response(ref: '#/components/responses/200'),
+      new OAS\Response(ref: '#/components/responses/201'),
+      new OAS\Response(ref: '#/components/responses/400', content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'bad_request',
           'errors' => [
@@ -123,13 +122,14 @@ readonly class GameServersController
           ],
         ]),
       ]),
-      new OAS\Response(response: 401, description: 'Authentication Failure', content: [
+      new OAS\Response(ref: '#/components/responses/401', content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'unauthorized',
           'errors' => ['Host mismatch for server key.'],
         ]),
       ]),
-    ]
+    ],
+    security: [new OAS\Security\Requirement(scheme: 'server_key')]
   )]
   public function create_or_update(Request $request, Response $response, PHPBBIntegration $phpbb, HostingKeysHelper $hosting_keys_helper, GameServerHelper $game_server_helper, string $hostname, int $port): Response
   {
@@ -375,15 +375,14 @@ readonly class GameServersController
   #[OAS\Operation\Delete(
     path: '/servers/{hostname}/{port}',
     description: 'Remove one server from the server list.',
-    security: [new OAS\Security\Requirement(scheme: 'server_key')],
     tags: ['Servers'],
     parameters: [
       new OAS\Parameter\Path(name: 'hostname', description: 'Public hostname of the server', required: true, schema: new OAS\Schema(type: 'string')),
       new OAS\Parameter\Path(name: 'port', description: 'Public port of the server', required: true, schema: new OAS\Schema(type: 'integer')),
     ],
     responses: [
-      new OAS\Response(response: 204, description: 'Deleted'),
-      new OAS\Response(response: 400, description: 'Bad Request', content: [
+      new OAS\Response(description: 'Deleted', ref: '#/components/responses/204'),
+      new OAS\Response(ref: '#/components/responses/400', content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'bad_request',
           'errors' => [
@@ -391,7 +390,7 @@ readonly class GameServersController
           ],
         ]),
       ]),
-      new OAS\Response(response: 404, description: 'Not Found', content: [
+      new OAS\Response(ref: '#/components/responses/404', content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'not_found',
           'errors' => [
@@ -399,7 +398,8 @@ readonly class GameServersController
           ],
         ]),
       ]),
-    ]
+    ],
+    security: [new OAS\Security\Requirement(scheme: 'server_key')]
   )]
   public function delete_one(Request $request, Response $response, GameServerHelper $game_server_helper, string $hostname, int $port): Response
   {

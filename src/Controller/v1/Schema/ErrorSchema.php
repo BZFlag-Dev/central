@@ -26,11 +26,11 @@ use OpenApi\Spec as OAS;
 
 #[OAS\Schema(
   schema: 'error',
-  required: ['type', 'code', 'message'],
   properties: [
     new OAS\Property(property: 'type', schema: new OAS\Schema(description: 'The type (or category) of the error', type: 'string', enum: [ErrorType::class])),
     new OAS\Property(property: 'errors', schema: new OAS\Schema(description: 'A array of human-readable details about the error response.', type: 'array', items: new OAS\Schema\Items(type: 'string'))),
-  ]
+  ],
+  required: ['type', 'errors']
 )]
 class ErrorSchema
 {
