@@ -111,9 +111,9 @@ readonly class GameServersController
     ],
     requestBody: new OAS\RequestBody(ref: '#/components/requestBodies/server'),
     responses: [
-      new OAS\Response(ref: '#/components/responses/200'),
-      new OAS\Response(ref: '#/components/responses/201'),
-      new OAS\Response(ref: '#/components/responses/400', content: [
+      new OAS\Response(response: 200, description: "Success"),
+      new OAS\Response(response: 201, description: "Created"),
+      new OAS\Response(response: 400, description: "Bad Request", content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'bad_request',
           'errors' => [
@@ -122,7 +122,7 @@ readonly class GameServersController
           ],
         ]),
       ]),
-      new OAS\Response(ref: '#/components/responses/401', content: [
+      new OAS\Response(response: 401, description: "Unauthorized", content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'unauthorized',
           'errors' => ['Host mismatch for server key.'],
@@ -381,8 +381,8 @@ readonly class GameServersController
       new OAS\Parameter\Path(name: 'port', description: 'Public port of the server', required: true, schema: new OAS\Schema(type: 'integer')),
     ],
     responses: [
-      new OAS\Response(description: 'Deleted', ref: '#/components/responses/204'),
-      new OAS\Response(ref: '#/components/responses/400', content: [
+      new OAS\Response(response: 204, description: 'Deleted'),
+      new OAS\Response(response: 400, description: "Bad Request", content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'bad_request',
           'errors' => [
@@ -390,7 +390,7 @@ readonly class GameServersController
           ],
         ]),
       ]),
-      new OAS\Response(ref: '#/components/responses/404', content: [
+      new OAS\Response(response: 404, description: "Not Found", content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'not_found',
           'errors' => [

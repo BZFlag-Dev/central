@@ -59,16 +59,6 @@ use OpenApi\Spec as OAS;
       ]
     ),
   ],
-  responses: [
-    new OAS\Response(response: 200, description: "Success"),
-    new OAS\Response(response: 201, description: "Created"),
-    new OAS\Response(response: 204, description: "No Content"),
-    new OAS\Response(response: 400, description: "Bad Request"),
-    new OAS\Response(response: 401, description: "Unauthorized"),
-    new OAS\Response(response: 403, description: "Forbidden"),
-    new OAS\Response(response: 404, description: "Not Found"),
-    new OAS\Response(response: 429, description: "Too many requests"),
-  ],
   requestBodies: [
     new OAS\RequestBody(
       request: 'server',

@@ -58,7 +58,7 @@ readonly class SessionsController
       ]
     ),
     responses: [
-      new OAS\Response(ref: '#/components/responses/200', content: [
+      new OAS\Response(response: 200, description: "Success", content: [
         'application/json' => new OAS\MediaType\Json(
           schema: new OAS\Schema(allOf: [
             new OAS\Schema(properties: [new OAS\Property(property: 'session_id', schema: new OAS\Schema(description: 'The hexadecimal session ID', type: 'string', example: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef'))]),
@@ -66,19 +66,19 @@ readonly class SessionsController
           ])
         ),
       ]),
-      new OAS\Response(ref: '#/components/responses/400', content: [
+      new OAS\Response(response: 400, description: "Bad Request", content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'bad_request',
           'errors' => ['Body must be application/x-www-form-urlencoded.'],
         ]),
       ]),
-      new OAS\Response(ref: '#/components/responses/401', content: [
+      new OAS\Response(response: 401, description: "Unauthorized", content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'unauthorized',
           'errors' => ['Username or password is incorrect'],
         ]),
       ]),
-      new OAS\Response(ref: '#/components/responses/429', content: [
+      new OAS\Response(response: 429, description: "Too many requests", content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'rate_limit_exceeded',
           'errors' => ['Too many failed login attempts. Temporarily locked out.'],
@@ -143,16 +143,16 @@ readonly class SessionsController
       new OAS\Parameter\Path(name: 'session_id', description: 'Session ID of an authenticated session', required: true, schema: new OAS\Schema(type: 'string')),
     ],
     responses: [
-      new OAS\Response(ref: '#/components/responses/200', content: [
+      new OAS\Response(response: 200, description: "Success", content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/session'),
       ]),
-      new OAS\Response(ref: '#/components/responses/404', content: [
+      new OAS\Response(response: 404, description: "Not Found", content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'not_found',
           'errors' => ['Invalid session ID'],
         ]),
       ]),
-      new OAS\Response(ref: '#/components/responses/429', content: [
+      new OAS\Response(response: 429, description: "Too many requests", content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'rate_limit_exceeded',
           'errors' => ['Too many failed session lookups. Temporarily locked out.'],
@@ -194,14 +194,14 @@ readonly class SessionsController
       new OAS\Parameter\Path(name: 'session_id', description: 'Session ID of an authenticated session', required: true, schema: new OAS\Schema(type: 'string')),
     ],
     responses: [
-      new OAS\Response(ref: '#/components/responses/204'),
-      new OAS\Response(ref: '#/components/responses/404', content: [
+      new OAS\Response(response: 204, description: "Deleted"),
+      new OAS\Response(response: 404, description: "Not Found", content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'not_found',
           'errors' => ['Invalid session ID'],
         ]),
       ]),
-      new OAS\Response(ref: '#/components/responses/429', content: [
+      new OAS\Response(response: 429, description: "Too many requests", content: [
         'application/json' => new OAS\MediaType\Json(ref: '#/components/schemas/error', example: [
           'type' => 'rate_limit_exceeded',
           'errors' => ['Too many failed session deletions. Temporarily locked out.'],
