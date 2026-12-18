@@ -36,7 +36,7 @@
     },
     "require-dev": {
         "zircote/swagger-php": "^7.0",
-        "phpunit/phpunit": "^11.2",
+        "phpunit/phpunit": "^13.5",
         "rector/rector": "^2.7"
     }
 }
