@@ -3,5 +3,12 @@
         "friendsofphp/php-cs-fixer": "^3.21",
         "zircote/swagger-php": "^7.0",
         "robmorgan/phinx": "^0.16.5"
+    },
+    "config": {
+        "policy": {
+            "cooldown": {
+                "period": "3 days"
+            }
+        }
     }
 }

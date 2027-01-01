@@ -38,5 +38,12 @@
         "zircote/swagger-php": "^7.0",
         "phpunit/phpunit": "^11.2",
         "rector/rector": "^2.7"
+    },
+    "config": {
+        "policy": {
+            "cooldown": {
+                "period": "3 days"
+            }
+        }
     }
 }
